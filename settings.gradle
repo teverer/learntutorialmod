@@ -1,0 +1,20 @@
+pluginManagement {
+	repositories {
+		// 1. 优先添加国内镜像（解决下载超时，核心新增）
+		maven { url 'https://maven.aliyun.com/repository/public/' }
+		maven { url 'https://maven.aliyun.com/repository/gradle-plugin/' }
+		// 2. Fabric官方仓库（保留你原有配置的name，兜底必须保留）
+		maven {
+			name = 'Fabric'
+			url = 'https://maven.fabricmc.net/'
+		}
+		// 3. Gradle官方仓库（兜底，必须保留，和你原有配置一致）
+		gradlePluginPortal()
+		mavenCentral()
+	}
+}
+
+// 注意：这里的项目名称可以和你的项目根目录名称保持一致
+// 如果你不知道项目名称，保持"tutorialmod"也可以，不影响构建成功
+rootProject.name = "tutorialmod"
+include(":")
